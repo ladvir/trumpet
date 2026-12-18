@@ -1,0 +1,15 @@
+{
+  "id": "/app/",
+  "name": "Trumpet | Ladička pro B trubku",
+  "short_name": "Trumpet",
+  "lang": "cs",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#f8fbfa",
+  "theme_color": "#006954",
+  "icons": [
+    { "src": "/icons/trumpet-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/trumpet-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

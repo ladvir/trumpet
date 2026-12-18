@@ -1,0 +1,43 @@
+name: Trumpet na FORPSI
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Nahrát sestavený web na trumpeta.flotr.cz
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trumpet-forpsi
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build:web
+      - name: Ověřit obsah bez připojení k hostingu
+        run: node scripts/forpsi.mjs
+      - name: Nahrát web přes explicitní FTPS
+        if: inputs.publish && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+        env:
+          FORPSI_FTP_HOST: ${{ secrets.FORPSI_FTP_HOST }}
+          FORPSI_FTP_USER: ${{ secrets.FORPSI_FTP_USER }}
+          FORPSI_FTP_PASSWORD: ${{ secrets.FORPSI_FTP_PASSWORD }}
+          FORPSI_FTP_DIR: ${{ vars.FORPSI_FTP_DIR }}
+        run: node scripts/forpsi.mjs --publish

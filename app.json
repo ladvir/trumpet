@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Trumpet",
+    "slug": "trumpet",
+    "version": "1.0.7",
+    "userInterfaceStyle": "automatic",
+    "icon": "./icon.png",
+    "ios": {
+      "bundleIdentifier": "cz.trumpet.ladicka",
+      "buildNumber": "1",
+      "infoPlist": { "CFBundleDevelopmentRegion": "cs" }
+    },
+    "android": {
+      "package": "cz.trumpet.ladicka",
+      "versionCode": 8,
+      "adaptiveIcon": {
+        "foregroundImage": "./adaptive.png",
+        "backgroundColor": "#006452"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      ["react-native-audio-api", {
+        "iosMicrophonePermission": "Ladička potřebuje mikrofon k měření výšky tónu. Zvuk neukládá.",
+        "androidPermissions": ["android.permission.RECORD_AUDIO"],
+        "androidForegroundService": false,
+        "iosBackgroundMode": false,
+        "enableFFmpeg": false
+      }]
+    ]
+  }
+}
